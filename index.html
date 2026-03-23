@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Growth X Nova | Join Telegram Channel</title>
+  <!-- Google Fonts + Simple CSS Reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #0a0f1c 0%, #0c1222 100%);
+      color: #eef2ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #101624;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a6fdb;
+      border-radius: 20px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f8eff;
+    }
+
+    /* main container */
+    .landing {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      position: relative;
+    }
+
+    /* animated bg elements */
+    .bg-glow {
+      position: fixed;
+      width: 50vw;
+      height: 50vh;
+      background: radial-gradient(circle at 30% 20%, rgba(42,111,219,0.15), transparent 70%);
+      top: 0;
+      left: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .bg-glow-2 {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: 60vw;
+      height: 60vh;
+      background: radial-gradient(circle at 70% 80%, rgba(0,136,204,0.12), transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* header / nav minimal */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      backdrop-filter: blur(4px);
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, #FFFFFF, #7aa9ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .brand i {
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      color: #2a6fdb;
+      margin-right: 6px;
+    }
+    .cta-header {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(42,111,219,0.4);
+      padding: 0.6rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.25s;
+    }
+    .cta-header a {
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cta-header:hover {
+      background: #2a6fdb;
+      border-color: #2a6fdb;
+      transform: scale(1.02);
+    }
+
+    /* hero / main card */
+    .hero-card {
+      background: rgba(12, 18, 34, 0.65);
+      backdrop-filter: blur(20px);
+      border-radius: 3rem;
+      border: 1px solid rgba(66, 133, 244, 0.25);
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(66,133,244,0.1);
+      padding: 2.8rem 2rem;
+      margin-bottom: 3rem;
+      transition: all 0.3s ease;
+    }
+
+    .channel-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.5rem;
+    }
+
+    /* Logo wrapper - now CLICKABLE for changing logo */
+    .logo-wrapper {
+      position: relative;
+      cursor: pointer;
+    }
+    .logo-wrapper .change-logo-hint {
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #aac8ff;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      z-index: 10;
+      font-family: monospace;
+    }
+    .logo-wrapper:hover .change-logo-hint {
+      opacity: 1;
+    }
+    .tele-logo {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(145deg, #1f2a48, #0f1629);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.5), 0 0 0 3px rgba(42,111,219,0.4);
+      transition: 0.2s;
+      overflow: hidden;
+      position: relative;
+    }
+    .tele-logo i {
+      font-size: 5rem;
+      color: #27a0e9;
+      filter: drop-shadow(0 4px 8px rgba(0,160,255,0.3));
+      transition: 0.2s;
+    }
+    .tele-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    /* if image is loaded, hide icon and show img */
+    .tele-logo.has-image i {
+      display: none;
+    }
+    .tele-logo.has-image img {
+      display: block;
+    }
+    .channel-name {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(to right, #ffffff, #b3d4ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .channel-handle {
+      background: rgba(42,111,219,0.2);
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(42,111,219,0.5);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .channel-handle:hover {
+      background: rgba(42,111,219,0.4);
+      transform: scale(1.02);
+    }
+    .channel-handle i {
+      font-size: 1rem;
+    }
+
+    /* about section */
+    .about-section {
+      margin-top: 1rem;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 2rem;
+      padding: 1.8rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .about-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .about-title i {
+      color: #2a6fdb;
+    }
+    .about-text {
+      font-size: 1.08rem;
+      color: #cfdeff;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .features-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.8rem;
+      margin: 2rem 0 1rem;
+    }
+    .feature {
+      background: rgba(255,255,255,0.03);
+      padding: 0.8rem 1.4rem;
+      border-radius: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(66,133,244,0.2);
+    }
+    .feature i {
+      font-size: 1.3rem;
+      color: #3f8eff;
+    }
+
+    /* join button primary */
+    .join-btn-container {
+      margin: 2rem 0 1rem;
+    }
+    .join-telegram-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(95deg, #2a6fdb, #1c54b0);
+      border: none;
+      padding: 1rem 2.8rem;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 12px 20px -8px rgba(0, 100, 255, 0.3);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .join-telegram-btn i {
+      font-size: 1.8rem;
+      transition: transform 0.2s;
+    }
+    .join-telegram-btn:hover {
+      transform: translateY(-4px);
+      background: linear-gradient(95deg, #3f7ef0, #2660c4);
+      box-shadow: 0 20px 25px -10px #1e4a9b;
+    }
+    .join-telegram-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* stats / members preview */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.8rem;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      background: rgba(0,0,0,0.3);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-item i {
+      color: #2a6fdb;
+    }
+
+    /* extra content - why join */
+    .why-join {
+      margin-top: 3rem;
+      background: rgba(255,255,255,0.02);
+      border-radius: 2rem;
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(66,133,244,0.15);
+    }
+    .why-title {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    .benefits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .benefit-card {
+      flex: 1;
+      min-width: 180px;
+      background: rgba(0,0,0,0.25);
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .benefit-card i {
+      font-size: 2rem;
+      color: #3f8eff;
+      margin-bottom: 0.8rem;
+    }
+    .benefit-card h4 {
+      margin-bottom: 0.5rem;
+    }
+    .benefit-card p {
+      font-size: 0.85rem;
+      color: #b9ccff;
+    }
+
+    /* file input hidden style */
+    .logo-file-input {
+      display: none;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 3.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6f7d9e;
+      border-top: 1px solid rgba(66,133,244,0.2);
+      padding-top: 2rem;
+    }
+
+    /* responsive adjustments */
+    @media (max-width: 700px) {
+      .landing {
+        padding: 1rem 1rem 3rem;
+      }
+      .channel-name {
+        font-size: 1.8rem;
+      }
+      .tele-logo {
+        width: 90px;
+        height: 90px;
+      }
+      .tele-logo i {
+        font-size: 3.8rem;
+      }
+      .hero-card {
+        padding: 1.8rem 1.2rem;
+      }
+      .join-telegram-btn {
+        padding: 0.75rem 1.8rem;
+        font-size: 1.2rem;
+      }
+      .about-title {
+        font-size: 1.4rem;
+      }
+      .change-logo-hint {
+        font-size: 0.6rem;
+        white-space: nowrap;
+      }
+    }
+
+    /* toast notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: #1f2937dd;
+      backdrop-filter: blur(12px);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 4px solid #2a6fdb;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      z-index: 1000;
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+  </style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-glow-2"></div>
+
+<div class="landing">
+  <!-- simple navigation -->
+  <div class="navbar">
+    <div class="brand">
+      <i class="fab fa-telegram-plane"></i> Growth X Nova
+    </div>
+    <div class="cta-header">
+      <a href="#" id="quickJoinBtn">
+        <i class="fab fa-telegram"></i> Join instantly
+      </a>
+    </div>
+  </div>
+
+  <!-- main hero card -->
+  <div class="hero-card">
+    <div class="channel-intro">
+      <!-- CLICKABLE LOGO SECTION: change logo by clicking -->
+      <div class="logo-wrapper" id="logoClickArea">
+        <div class="tele-logo" id="teleLogoContainer">
+          <i class="fab fa-telegram-plane"></i>
+          <img id="logoImage" src="" alt="Channel Logo" style="display: none;">
+        </div>
+        <div class="change-logo-hint">
+          <i class="fas fa-camera"></i> Click to change logo
+        </div>
+      </div>
+      <!-- hidden file input for logo upload -->
+      <input type="file" id="logoUploadInput" accept="image/jpeg, image/png, image/webp, image/svg+xml" class="logo-file-input">
+      
+      <div>
+        <h1 class="channel-name">Growth X Nova</h1>
+        <div class="channel-handle" id="channelHandle">
+          <i class="fab fa-telegram"></i> @novaxgrowth
+        </div>
+      </div>
+
+      <!-- ABOUT SECTION (updated for Growth X Nova) -->
+      <div class="about-section">
+        <div class="about-title">
+          <i class="fas fa-info-circle"></i> 
+          <span>About the channel</span>
+        </div>
+        <div class="about-text">
+          <strong>Growth X Nova</strong> — your ultimate hub for exponential growth in crypto, web3, and personal finance. 
+          We deliver premium market insights, early-stage project alerts, trading strategies, and educational deep-dives. 
+          Join a thriving community of 15,000+ forward-thinkers, builders, and investors. Stay ahead with Nova speed.
+        </div>
+        <div class="features-grid">
+          <div class="feature"><i class="fas fa-chart-line"></i> Pro Signals</div>
+          <div class="feature"><i class="fas fa-rocket"></i> Early Alerts</div>
+          <div class="feature"><i class="fas fa-brain"></i> Growth Hacks</div>
+          <div class="feature"><i class="fas fa-users"></i> Insider Network</div>
+        </div>
+      </div>
+
+      <!-- JOIN NOW BUTTON -->
+      <div class="join-btn-container">
+        <button id="mainJoinBtn" class="join-telegram-btn">
+          <i class="fab fa-telegram"></i> Join Now – Free Access
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+      
+      <!-- stats -->
+      <div class="stats">
+        <div class="stat-item"><i class="fas fa-users"></i> 15,200+ members</div>
+        <div class="stat-item"><i class="fas fa-calendar-alt"></i> Daily alpha</div>
+        <div class="stat-item"><i class="fas fa-star"></i> 4.9/5 rating</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- why join section -->
+  <div class="why-join">
+    <div class="why-title">
+      <i class="fas fa-quote-left"></i> Why join Growth X Nova?
+    </div>
+    <div class="benefits">
+      <div class="benefit-card">
+        <i class="fas fa-bolt"></i>
+        <h4>Real-time Intel</h4>
+        <p>Instant notifications on moonshots & market moves</p>
+      </div>
+      <div class="benefit-card">
+        <i class="fas fa-chalkboard-user"></i>
+        <h4>Expert AMAs</h4>
+        <p>Weekly sessions with thought leaders & founders</p>
+      </div>
+      <div class="benefit-card">
+        <i class="fas fa-hand-holding-usd"></i>
+        <h4>Exclusive Airdrops</h4>
+        <p>Member-only giveaways & WL spots</p>
+      </div>
+      <div class="benefit-card">
+        <i class="fas fa-lock"></i>
+        <h4>Zero Noise</h4>
+        <p>Curated content, strong moderation</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>© 2025 Growth X Nova — Accelerate your journey.  |  <i class="fab fa-telegram"></i> t.me/novaxgrowth</p>
+    <p style="margin-top: 8px;">🚀 Next-gen insights, community-driven growth.</p>
+  </div>
+</div>
+
+<!-- toast message -->
+<div id="toastMsg" class="toast-msg">
+  <i class="fab fa-telegram-plane"></i> <span id="toastText">Opening Telegram channel...</span>
+</div>
+
+<script>
+  (function() {
+    // ---------- TELEGRAM CONFIGURATION ----------
+    // NEW CHANNEL LINK: t.me/novaxgrowth
+    const TELEGRAM_JOIN_URL = "https://t.me/novaxgrowth";   // Updated link
+    
+    // Channel handle display text is already @novaxgrowth in HTML
+    
+    // Helper to open Telegram
+    function openTelegramChannel(event) {
+      if(event && event.preventDefault) event.preventDefault();
+      if(TELEGRAM_JOIN_URL && TELEGRAM_JOIN_URL !== "#") {
+        window.open(TELEGRAM_JOIN_URL, '_blank', 'noopener,noreferrer');
+        showToast("🚀 Opening Growth X Nova on Telegram... Join the community!");
+      } else {
+        showToast("⚠️ Join link is being configured. Please update.", true);
+      }
+    }
+
+    // Toast system
+    let toastTimeout = null;
+    const toastEl = document.getElementById('toastMsg');
+    const toastTextSpan = document.getElementById('toastText');
+    
+    function showToast(message, isError = false) {
+      if(!toastEl) return;
+      toastTextSpan.innerText = message;
+      toastEl.style.borderLeftColor = isError ? '#ff5e5e' : '#2a6fdb';
+      toastEl.classList.add('show');
+      if(toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 3200);
+    }
+    
+    // Attach join buttons
+    const mainBtn = document.getElementById('mainJoinBtn');
+    const quickBtn = document.getElementById('quickJoinBtn');
+    if(mainBtn) mainBtn.addEventListener('click', openTelegramChannel);
+    if(quickBtn) quickBtn.addEventListener('click', openTelegramChannel);
+    
+    // Also make channel handle clickable
+    const handleElement = document.getElementById('channelHandle');
+    if(handleElement) {
+      handleElement.style.cursor = 'pointer';
+      handleElement.addEventListener('click', openTelegramChannel);
+      handleElement.title = "Click to join Telegram";
+    }
+    
+    // ---------- LOGO UPLOAD FEATURE (click to change logo) ----------
+    const logoWrapper = document.getElementById('logoClickArea');
+    const fileInput = document.getElementById('logoUploadInput');
+    const logoContainer = document.getElementById('teleLogoContainer');
+    const logoIcon = logoContainer.querySelector('i');
+    const logoImg = document.getElementById('logoImage');
+    
+    // Function to update logo display with image blob
+    function setLogoImage(file) {
+      if(!file) return;
+      // Validate file type
+      if(!file.type.match('image.*')) {
+        showToast("❌ Please select a valid image (PNG, JPG, WEBP)", true);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgUrl = e.target.result;
+        logoImg.src = imgUrl;
+        logoImg.style.display = 'block';
+        logoContainer.classList.add('has-image');
+        // store in localStorage for persistence across page reload (optional)
+        try {
+          localStorage.setItem('growthXLogo', imgUrl);
+        } catch(err) { /* ignore */ }
+        showToast("✨ Logo updated successfully! It will be saved for your next visit.", false);
+      };
+      reader.readAsDataURL(file);
+    }
+    
+    // Trigger file picker when clicking on logo area
+    if(logoWrapper) {
+      logoWrapper.addEventListener('click', (e) => {
+        e.stopPropagation();
+        fileInput.click();
+      });
+    }
+    
+    // Handle file selection
+    if(fileInput) {
+      fileInput.addEventListener('change', (event) => {
+        const file = event.target.files[0];
+        if(file) {
+          setLogoImage(file);
+        }
+        // reset input so same file can be re-uploaded if needed
+        fileInput.value = '';
+      });
+    }
+    
+    // Load saved logo from localStorage (persistent)
+    function loadSavedLogo() {
+      try {
+        const savedLogo = localStorage.getItem('growthXLogo');
+        if(savedLogo && savedLogo.startsWith('data:image')) {
+          logoImg.src = savedLogo;
+          logoImg.style.display = 'block';
+          logoContainer.classList.add('has-image');
+        } else {
+          // default: keep telegram icon
+          logoContainer.classList.remove('has-image');
+          logoImg.style.display = 'none';
+          logoIcon.style.display = 'flex';
+        }
+      } catch(e) { /* fail silently */ }
+    }
+    loadSavedLogo();
+    
+    // Also, if user wants to reset logo? Not required but nice: double-click to reset to default icon?
+    if(logoWrapper) {
+      logoWrapper.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        // reset logo to default icon
+        logoContainer.classList.remove('has-image');
+        logoImg.style.display = 'none';
+        logoIcon.style.display = 'flex';
+        localStorage.removeItem('growthXLogo');
+        showToast("🔄 Logo reset to default Telegram icon", false);
+      });
+      // Add hint text in title
+      logoWrapper.title = "Click to upload logo | Double-click to reset";
+    }
+    
+    // Optional: dynamic member count animation (cosmetic)
+    const memberStat = document.querySelector('.stat-item:first-child');
+    if(memberStat && memberStat.innerHTML.includes('15,200+')) {
+      let currentNumber = 15200;
+      const finalNumber = 15378;
+      const step = () => {
+        if(currentNumber < finalNumber) {
+          currentNumber += Math.floor(Math.random() * 5) + 1;
+          if(currentNumber > finalNumber) currentNumber = finalNumber;
+          memberStat.innerHTML = `<i class="fas fa-users"></i> ${currentNumber.toLocaleString()}+ members`;
+          setTimeout(step, 2200);
+        }
+      };
+      setTimeout(step, 1800);
+    }
+    
+    // small console greet
+    console.log("🔥 Growth X Nova landing ready | Telegram: t.me/novaxgrowth | Logo click-to-change active");
+    
+    // if link is default (just in case)
+    if(TELEGRAM_JOIN_URL === "https://t.me/novaxgrowth") {
+      // all good
+    }
+  })();
+</script>
+</body>
+</html>
